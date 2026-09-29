@@ -95,7 +95,7 @@ export default function ReviewSummary({ listingId }: { listingId: number }) {
   const guestReviews = reviews.map((review) => ({
     name: review.user?.username || "Guest",
     stay: "Verified guest review",
-    date: "",
+    createdAt: review.createdAt,
     text: review.content,
     avatar: undefined,
   }));

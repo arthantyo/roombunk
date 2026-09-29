@@ -1,5 +1,18 @@
 import { Box, Avatar, Typography } from "@mui/material";
 
+function formatReviewDate(createdAt?: string) {
+  if (!createdAt) return "Date unavailable";
+
+  const date = new Date(createdAt);
+  return Number.isNaN(date.getTime())
+    ? "Date unavailable"
+    : date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function ReviewCard({ review, sx }: { review: any; sx?: object }) {
   return (
@@ -53,7 +66,7 @@ export function ReviewCard({ review, sx }: { review: any; sx?: object }) {
           mt: 1.25,
         }}
       >
-        ★★★★★ · {review.date}
+        ★★★★★ · {formatReviewDate(review.createdAt)}
       </Typography>
 
       <Typography

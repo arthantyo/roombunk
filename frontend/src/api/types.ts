@@ -32,6 +32,7 @@ export interface ListingDto {
 export interface ReviewDto {
   id: number;
   content: string;
+  createdAt: string;
   overallRating: number;
   cleanliness: number;
   accuracy: number;
