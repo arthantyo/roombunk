@@ -12,6 +12,8 @@ export function clearToken(): void {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+export const AUTH_INVALID_EVENT = "staycay:auth-invalid";
+
 export class ApiError extends Error {
   status: number;
 
@@ -35,6 +37,11 @@ export async function apiFetch<T>(
   const response = await fetch(`/api/v1${path}`, { ...options, headers });
 
   if (!response.ok) {
+    if (response.status === 401 && token) {
+      clearToken();
+      window.dispatchEvent(new Event(AUTH_INVALID_EVENT));
+    }
+
     const text = await response.text().catch(() => "");
     let message = response.statusText;
 

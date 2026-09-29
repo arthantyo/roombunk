@@ -1,6 +1,17 @@
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import * as authApi from "../api/auth";
-import { clearToken, getToken, setToken } from "../api/client";
+import {
+  AUTH_INVALID_EVENT,
+  clearToken,
+  getToken,
+  setToken,
+} from "../api/client";
 import { AuthContext, type DecodedUser } from "./context";
 import AuthModal from "./AuthModal";
 
@@ -16,13 +27,24 @@ function decodeToken(token: string): DecodedUser | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<DecodedUser | null>(() => {
     const token = getToken();
-    return token ? decodeToken(token) : null;
+    if (!token) return null;
+
+    const decodedUser = decodeToken(token);
+    if (!decodedUser) clearToken();
+    return decodedUser;
   });
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"login" | "register">(
     "login",
   );
+
+  useEffect(() => {
+    const handleInvalidAuth = () => setUser(null);
+    window.addEventListener(AUTH_INVALID_EVENT, handleInvalidAuth);
+    return () =>
+      window.removeEventListener(AUTH_INVALID_EVENT, handleInvalidAuth);
+  }, []);
 
   const openAuthModal = useCallback((mode: "login" | "register" = "login") => {
     setAuthModalMode(mode);
