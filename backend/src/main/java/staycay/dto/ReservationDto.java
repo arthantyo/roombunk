@@ -2,6 +2,7 @@ package staycay.dto;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 import staycay.models.Reservation;
 import staycay.models.enums.ReservationStatus;
@@ -36,11 +37,13 @@ public record ReservationDto(
                                     String city,
                                     String province,
                                     String country,
-                                    Double basePrice) {
+                                    Double basePrice,
+                                    LocalTime checkInTime,
+                                    LocalTime checkOutTime) {
 
         public static ListingSummaryDto from(staycay.models.Listing listing) {
             return new ListingSummaryDto(
-                    listing.getId(), listing.getTitle(), listing.getDescription(), listing.getAddress(), listing.getCity(), listing.getProvince(), listing.getCountry(), listing.getBasePrice());
+                    listing.getId(), listing.getTitle(), listing.getDescription(), listing.getAddress(), listing.getCity(), listing.getProvince(), listing.getCountry(), listing.getBasePrice(), listing.getCheckInTime(), listing.getCheckOutTime());
         }
     }
 }

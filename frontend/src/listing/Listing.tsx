@@ -12,6 +12,7 @@ import { useAuth } from "../auth/useAuth";
 import { useMemo, useState } from "react";
 import { AmenitySection } from "./amenities/AmenitySection";
 import ListingSkeleton from "./ListingSkeleton";
+import { formatTime } from "../utils/timeFormatter";
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -347,6 +348,45 @@ export default function Listing() {
           <Divider sx={{ mb: 3 }} />
 
           <AmenitySection amenities={listing.amenities ?? []} />
+
+          <Divider sx={{ my: 3 }} />
+
+          <Box component="section" aria-labelledby="house-rules-title">
+            <Typography
+              id="house-rules-title"
+              variant="h5"
+              sx={{ fontWeight: 600, mb: 2 }}
+            >
+              House rules
+            </Typography>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "1fr 1fr",
+                  sm: "repeat(2, minmax(0, 1fr))",
+                },
+                gap: 2,
+              }}
+            >
+              <Box>
+                <Typography variant="body2" color="text.secondary">
+                  Check-in
+                </Typography>
+                <Typography sx={{ fontWeight: 500 }}>
+                  From {formatTime(listing.checkInTime)}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="body2" color="text.secondary">
+                  Checkout
+                </Typography>
+                <Typography sx={{ fontWeight: 500 }}>
+                  By {formatTime(listing.checkOutTime)}
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
         </Box>
         <Box
           sx={{

@@ -21,6 +21,8 @@ export interface ListingDto {
   amenities?: AmenityType[];
   basePrice: number;
   extraGuestPrice?: number;
+  checkInTime: string;
+  checkOutTime: string;
   status: ListingStatus;
 
   verified?: boolean;
@@ -73,6 +75,8 @@ export interface ReservationDto {
     province?: string;
     country: string;
     basePrice: number;
+    checkInTime: string;
+    checkOutTime: string;
   };
   checkInDate: string;
   checkOutDate: string;

@@ -1,6 +1,7 @@
 package staycay.dto;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 import staycay.models.enums.ReservationStatus;
 
@@ -11,6 +12,8 @@ public record ConversationResponse(
                                    String listingTitle,
                                    String lastMessage,
                                    LocalDateTime lastMessageAt,
-                                   ReservationStatus reservationStatus
+                                   ReservationStatus reservationStatus,
+                                   LocalTime checkInTime,
+                                   LocalTime checkOutTime
 ) {
 }

@@ -36,6 +36,8 @@ export default function GuestMessages() {
         id: String(reservation.id),
         title: `${reservation.listing.title}`,
         dates: `${formatDate(reservation.checkInDate)} - ${formatDate(reservation.checkOutDate)}`,
+        checkInTime: reservation.listing.checkInTime,
+        checkOutTime: reservation.listing.checkOutTime,
         preview: reservation.status.toLowerCase(),
         avatar: "/images/apartment-stock.png",
         reservationStatus: reservation.status,

@@ -42,6 +42,8 @@ export default function HostMessages() {
       dates: conversation.lastMessageAt
         ? new Date(conversation.lastMessageAt).toLocaleDateString()
         : "No messages yet",
+      checkInTime: conversation.checkInTime,
+      checkOutTime: conversation.checkOutTime,
       avatar: "/images/apartment-stock.png",
       reservationStatus: conversation.reservationStatus,
     }),

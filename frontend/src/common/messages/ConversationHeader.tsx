@@ -2,6 +2,7 @@ import { Avatar, Box, Stack, Typography, IconButton } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 import type { Conversation } from "./types";
+import { formatTime } from "../../utils/timeFormatter";
 
 type Props = {
   conversation: Conversation;
@@ -49,6 +50,9 @@ export function ConversationHeader({ conversation, onBack }: Props) {
                 {conversation.propertyName}
               </Typography>
             )}
+            <Typography variant="caption" color="text.secondary" noWrap>
+              {`Check-in from ${formatTime(conversation.checkInTime)} · Check out by ${formatTime(conversation.checkOutTime)}`}
+            </Typography>
           </Box>
         </Stack>
       </Stack>

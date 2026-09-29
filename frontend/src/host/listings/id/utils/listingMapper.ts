@@ -26,6 +26,8 @@ export function createEmptyListing(): ListingData {
     title: "",
     description: "",
     pricePerNight: "100",
+    checkInTime: "15:00",
+    checkOutTime: "11:00",
   };
 }
 
@@ -61,5 +63,7 @@ export function mapListingToListing(listing: ListingDto): ListingData {
     description: listing.description ?? "",
 
     pricePerNight: String(listing.basePrice ?? 100),
+    checkInTime: listing.checkInTime?.slice(0, 5) ?? "15:00",
+    checkOutTime: listing.checkOutTime?.slice(0, 5) ?? "11:00",
   };
 }

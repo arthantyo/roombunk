@@ -32,6 +32,8 @@ export type ConversationResponse = {
   lastMessage: string | null;
   lastMessageAt: string | null;
   reservationStatus: ReservationStatus;
+  checkInTime: string;
+  checkOutTime: string;
 };
 
 export function getConversations() {

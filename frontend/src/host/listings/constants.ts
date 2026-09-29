@@ -34,5 +34,6 @@ export const hostingSteps = [
   "Amenities",
   "Title",
   "Description",
+  "Check-in & checkout",
   "Pricing",
 ];

@@ -6,6 +6,8 @@ export type Conversation = {
   title: string;
   propertyName?: string;
   dates: string;
+  checkInTime: string;
+  checkOutTime: string;
   preview: string;
   avatar: string;
   unread?: boolean;

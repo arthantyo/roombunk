@@ -46,7 +46,7 @@ public class MessageService {
             }
 
             return new ConversationResponse(
-                    reservation.getId(), otherUser.getId(), otherUser.getUsername(), reservation.getListing().getTitle(), latestMessage == null ? null : latestMessage.getContent(), latestMessage == null ? null : latestMessage.getCreatedAt(), reservation.getStatus()
+                    reservation.getId(), otherUser.getId(), otherUser.getUsername(), reservation.getListing().getTitle(), latestMessage == null ? null : latestMessage.getContent(), latestMessage == null ? null : latestMessage.getCreatedAt(), reservation.getStatus(), reservation.getListing().getCheckInTime(), reservation.getListing().getCheckOutTime()
             );
         }).toList();
     }

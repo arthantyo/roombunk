@@ -35,6 +35,8 @@ export function ListingEditor({ id, initialData }: Props) {
   const [description, setDescription] = useState(initialData.description);
 
   const [pricePerNight, setPricePerNight] = useState(initialData.pricePerNight);
+  const [checkInTime, setCheckInTime] = useState(initialData.checkInTime);
+  const [checkOutTime, setCheckOutTime] = useState(initialData.checkOutTime);
 
   const saveMutation = useMutation({
     mutationFn: async () => {
@@ -42,6 +44,8 @@ export function ListingEditor({ id, initialData }: Props) {
         title,
         description,
         basePrice: Number(pricePerNight) || 100,
+        checkInTime,
+        checkOutTime,
         maxGuests: roomDetails.guests,
         guests: roomDetails.guests,
         bedrooms: roomDetails.bedrooms,
@@ -112,6 +116,10 @@ export function ListingEditor({ id, initialData }: Props) {
         setDescription={setDescription}
         pricePerNight={pricePerNight}
         setPricePerNight={setPricePerNight}
+        checkInTime={checkInTime}
+        setCheckInTime={setCheckInTime}
+        checkOutTime={checkOutTime}
+        setCheckOutTime={setCheckOutTime}
         onNext={handleNext}
         onBack={handleBack}
         onSave={handleSave}

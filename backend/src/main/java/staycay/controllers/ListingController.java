@@ -70,6 +70,8 @@ public class ListingController {
             listing.setTitle(updates.getTitle());
             listing.setDescription(updates.getDescription());
             listing.setBasePrice(updates.getBasePrice());
+            listing.setCheckInTime(updates.getCheckInTime());
+            listing.setCheckOutTime(updates.getCheckOutTime());
 
             listing.setMaxGuests(updates.getMaxGuests());
             listing.setGuests(updates.getGuests());

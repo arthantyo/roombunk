@@ -11,6 +11,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { formatDateRange } from "../utils/dateFormatter";
 import type { ReservationDto } from "../api/types";
+import { formatTime } from "../utils/timeFormatter";
 
 type Props = {
   open: boolean;
@@ -183,6 +184,16 @@ export function TripDetailsDrawer({
               />
 
               <DetailRow label="Nights" value={nights} />
+
+              <DetailRow
+                label="Check-in"
+                value={`From ${formatTime(reservation.listing.checkInTime)}`}
+              />
+
+              <DetailRow
+                label="Checkout"
+                value={`By ${formatTime(reservation.listing.checkOutTime)}`}
+              />
 
               <DetailRow
                 label="Booked on"

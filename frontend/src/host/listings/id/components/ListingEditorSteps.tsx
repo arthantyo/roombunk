@@ -8,6 +8,7 @@ import PropertyDetailsStep from "../../components/PropertyDetailsStep";
 import PropertyTypeStep from "../../components/PropertyTypeStep";
 import RoomDetailsStep from "../../components/RoomDetailsStep";
 import TitleStep from "../../components/TitleStep";
+import CheckInOutStep from "../../components/CheckInOutStep";
 import type {
   PropertyType,
   PlaceAccessType,
@@ -42,6 +43,12 @@ type Props = {
   pricePerNight: string;
   setPricePerNight: Dispatch<SetStateAction<string>>;
 
+  checkInTime: string;
+  setCheckInTime: Dispatch<SetStateAction<string>>;
+
+  checkOutTime: string;
+  setCheckOutTime: Dispatch<SetStateAction<string>>;
+
   onNext: () => void;
   onBack: () => void;
   onSave: () => void;
@@ -65,6 +72,10 @@ export function ListingEditorSteps({
   setDescription,
   pricePerNight,
   setPricePerNight,
+  checkInTime,
+  setCheckInTime,
+  checkOutTime,
+  setCheckOutTime,
   onNext,
   onBack,
   onSave,
@@ -140,6 +151,18 @@ export function ListingEditorSteps({
       );
 
     case 7:
+      return (
+        <CheckInOutStep
+          checkInTime={checkInTime}
+          setCheckInTime={setCheckInTime}
+          checkOutTime={checkOutTime}
+          setCheckOutTime={setCheckOutTime}
+          onBack={onBack}
+          onNext={onNext}
+        />
+      );
+
+    case 8:
       return (
         <PricingStep
           value={pricePerNight}

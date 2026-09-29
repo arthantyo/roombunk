@@ -2,6 +2,7 @@
 package staycay.models;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Set;
 
 import org.springframework.data.annotation.CreatedDate;
@@ -96,6 +97,12 @@ public class Listing {
 
     @Column(name = "base_price")
     private Double basePrice;
+
+    @Column(name = "check_in_time", nullable = false)
+    private LocalTime checkInTime = LocalTime.of(15, 0);
+
+    @Column(name = "check_out_time", nullable = false)
+    private LocalTime checkOutTime = LocalTime.of(11, 0);
 
     @Column(name = "extra_guest_price")
     private Double extraGuestPrice;

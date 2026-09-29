@@ -15,6 +15,7 @@ import AmenitiesStep from "./components/AmenitiesStep";
 import TitleStep from "./components/TitleStep";
 import DescriptionStep from "./components/DescriptionStep";
 import PricingStep from "./components/PricingStep";
+import CheckInOutStep from "./components/CheckInOutStep";
 import { HostingSuccessListing } from "./components/HostingSuccessListing";
 import type {
   PropertyType,
@@ -80,6 +81,8 @@ export default function HostListings() {
   const [description, setDescription] = useState("");
 
   const [pricePerNight, setPricePerNight] = useState("");
+  const [checkInTime, setCheckInTime] = useState("15:00");
+  const [checkOutTime, setCheckOutTime] = useState("11:00");
 
   const createMutation = useMutation({
     mutationFn: createListing,
@@ -108,6 +111,8 @@ export default function HostListings() {
       status: "LIVE",
       amenities,
       basePrice: Number(pricePerNight) || 0,
+      checkInTime,
+      checkOutTime,
     });
   }
 
@@ -229,14 +234,22 @@ export default function HostListings() {
         />
       )}
 
-      {/*
-       * 7 - Pricing
-       */}
       {activeStep === 7 && (
+        <CheckInOutStep
+          checkInTime={checkInTime}
+          setCheckInTime={setCheckInTime}
+          checkOutTime={checkOutTime}
+          setCheckOutTime={setCheckOutTime}
+          onBack={() => setActiveStep(6)}
+          onNext={() => setActiveStep(8)}
+        />
+      )}
+
+      {activeStep === 8 && (
         <PricingStep
           value={pricePerNight}
           onChange={setPricePerNight}
-          onBack={() => setActiveStep(6)}
+          onBack={() => setActiveStep(7)}
           onNext={handleCreateListing}
         />
       )}

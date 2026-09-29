@@ -26,6 +26,8 @@ export type ListingData = {
   title: string;
   description: string;
   pricePerNight: string;
+  checkInTime: string;
+  checkOutTime: string;
 };
 
 export type PlaceAccessType = "entire" | "private-room" | "shared-room";
