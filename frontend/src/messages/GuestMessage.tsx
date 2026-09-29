@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, CircularProgress } from "@mui/material";
 import { getMyReservations } from "../api/reservations";
@@ -8,6 +8,7 @@ import { ConversationHeader } from "../common/messages/ConversationHeader";
 import { MessageComposer } from "../common/messages/MessageComposer";
 import { MessageList } from "../common/messages/MessageList";
 import { MessagesSidebar } from "../common/messages/MessageSidebar";
+import { ReviewPrompt } from "../common/messages/ReviewPrompt";
 import type { Conversation, Message } from "../common/messages/types";
 
 function formatDate(date: string) {
@@ -24,6 +25,15 @@ export default function GuestMessages() {
   const [selectedConversation, setSelectedConversation] =
     useState<Conversation | null>(null);
   const [message, setMessage] = useState("");
+  const [currentTime, setCurrentTime] = useState(() => Date.now());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(
+      () => setCurrentTime(Date.now()),
+      30_000,
+    );
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const reservationsQuery = useQuery({
     queryKey: ["my-reservations"],
@@ -34,6 +44,8 @@ export default function GuestMessages() {
     () =>
       (reservationsQuery.data ?? []).map((reservation) => ({
         id: String(reservation.id),
+        listingId: reservation.listing.id,
+        checkOutDate: reservation.checkOutDate,
         title: `${reservation.listing.title}`,
         dates: `${formatDate(reservation.checkInDate)} - ${formatDate(reservation.checkOutDate)}`,
         checkInTime: reservation.listing.checkInTime,
@@ -72,6 +84,17 @@ export default function GuestMessages() {
       minute: "2-digit",
     }),
   }));
+
+  const checkoutAt = selectedConversation?.checkOutDate
+    ? new Date(
+        `${selectedConversation.checkOutDate}T${selectedConversation.checkOutTime}`,
+      ).getTime()
+    : Number.POSITIVE_INFINITY;
+  const canReview =
+    selectedConversation !== null &&
+    (selectedConversation.reservationStatus === "CONFIRMED" ||
+      selectedConversation.reservationStatus === "FINISHED") &&
+    currentTime >= checkoutAt;
 
   function handleSend() {
     const content = message.trim();
@@ -136,6 +159,12 @@ export default function GuestMessages() {
               messages={messages}
               currentUserRole="guest"
               reservationStatus={selectedConversation.reservationStatus}
+            />
+          )}
+          {canReview && selectedConversation.listingId !== undefined && (
+            <ReviewPrompt
+              listingId={selectedConversation.listingId}
+              listingTitle={selectedConversation.title}
             />
           )}
           <MessageComposer

@@ -40,6 +40,7 @@ export interface ReviewDto {
   location: number;
   valueForMoney: number;
   user?: {
+    id?: number;
     username?: string;
   };
 }
@@ -59,7 +60,8 @@ export type ReservationStatus =
   | "PENDING"
   | "CONFIRMED"
   | "CANCELLED"
-  | "EXPIRED";
+  | "EXPIRED"
+  | "FINISHED";
 
 export interface ReservationDto {
   id: number;

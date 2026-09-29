@@ -31,7 +31,7 @@ export function MessageList({
         minHeight: 0,
         overflowY: "auto",
         px: { xs: 2, md: 4 },
-        py: 3,
+        pt: 3,
       }}
     >
       <Stack spacing={4}>
@@ -58,7 +58,7 @@ export function MessageList({
           );
         })}
 
-        <Box sx={{ display: "flex", justifyContent: "center", py: 1 }}>
+        <Box sx={{ display: "flex", justifyContent: "center", pt: 1 }}>
           <Typography variant="caption" color="text.secondary">
             {reservationStatus === "PENDING" &&
               (currentUserRole === "guest"

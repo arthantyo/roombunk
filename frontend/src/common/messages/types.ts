@@ -3,6 +3,8 @@ import type { ReservationStatus } from "../../api/types";
 export type Conversation = {
   reservationStatus: ReservationStatus;
   id: string;
+  listingId?: number;
+  checkOutDate?: string;
   title: string;
   propertyName?: string;
   dates: string;
