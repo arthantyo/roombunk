@@ -21,6 +21,9 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Query("SELECT r FROM Reservation r JOIN FETCH r.listing JOIN FETCH r.user WHERE r.host.id = :hostId ORDER BY r.checkInDate ASC")
     List<Reservation> findByHostId(@Param("hostId") Long hostId);
 
+    @Query("SELECT r FROM Reservation r JOIN FETCH r.listing JOIN FETCH r.user JOIN FETCH r.host WHERE r.host.id = :userId OR r.user.id = :userId ORDER BY r.createdAt DESC")
+    List<Reservation> findConversationsForUser(@Param("userId") Long userId);
+
     List<Reservation> findByListingId(Long listingId);
 
     @Query("""

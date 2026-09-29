@@ -4,6 +4,7 @@ export type Conversation = {
   reservationStatus: ReservationStatus;
   id: string;
   title: string;
+  propertyName?: string;
   dates: string;
   preview: string;
   avatar: string;

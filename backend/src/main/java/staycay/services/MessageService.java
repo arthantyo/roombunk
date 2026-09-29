@@ -10,9 +10,9 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import staycay.dto.ConversationResponse;
 import staycay.models.Message;
-import staycay.models.Reservation;
 import staycay.models.User;
 import staycay.repositories.MessageRepository;
+import staycay.repositories.ReservationRepository;
 
 
 @Service
@@ -20,6 +20,7 @@ import staycay.repositories.MessageRepository;
 public class MessageService {
 
     private final MessageRepository messageRepository;
+    private final ReservationRepository reservationRepository;
 
 
     public List<ConversationResponse> getConversations(Long userId) {
@@ -33,8 +34,8 @@ public class MessageService {
             );
         }
 
-        return latestMessages.values().stream().map(message -> {
-            Reservation reservation = message.getReservation();
+        return reservationRepository.findConversationsForUser(userId).stream().map(reservation -> {
+            Message latestMessage = latestMessages.get(reservation.getId());
 
             User otherUser;
 
@@ -45,7 +46,7 @@ public class MessageService {
             }
 
             return new ConversationResponse(
-                    reservation.getId(), otherUser.getId(), otherUser.getUsername(), message.getContent(), message.getCreatedAt(), reservation.getStatus()
+                    reservation.getId(), otherUser.getId(), otherUser.getUsername(), reservation.getListing().getTitle(), latestMessage == null ? null : latestMessage.getContent(), latestMessage == null ? null : latestMessage.getCreatedAt(), reservation.getStatus()
             );
         }).toList();
     }

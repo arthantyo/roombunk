@@ -52,17 +52,8 @@ export function ConversationListItem({ conversation, active, onClick }: Props) {
 
           <Typography sx={{ fontWeight: 600 }}>{conversation.title}</Typography>
 
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-            }}
-          >
-            Click to start a conversation
+          <Typography variant="body2" color="text.secondary" noWrap>
+            {conversation.propertyName ?? "Click to start a conversation"}
           </Typography>
         </Box>
       </Stack>

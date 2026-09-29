@@ -44,6 +44,11 @@ export function ConversationHeader({ conversation, onBack }: Props) {
             <Typography variant="h6" sx={{ fontWeight: 500 }}>
               {conversation.title}
             </Typography>
+            {conversation.propertyName && (
+              <Typography variant="body2" color="text.secondary" noWrap>
+                {conversation.propertyName}
+              </Typography>
+            )}
           </Box>
         </Stack>
       </Stack>

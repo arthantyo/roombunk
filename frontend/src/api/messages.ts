@@ -28,8 +28,9 @@ export type ConversationResponse = {
   reservationId: number;
   otherUserId: number;
   otherUsername: string;
-  lastMessage: string;
-  lastMessageAt: string;
+  listingTitle: string;
+  lastMessage: string | null;
+  lastMessageAt: string | null;
   reservationStatus: ReservationStatus;
 };
 

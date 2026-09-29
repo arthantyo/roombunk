@@ -8,9 +8,14 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { getHostReservations } from "../../api/reservations";
+import { sendMessage } from "../../api/messages";
+import {
+  acceptReservation,
+  getHostReservations,
+  rejectReservation,
+} from "../../api/reservations";
 import type { ReservationDto } from "../../api/types";
 import { EmptyReservations } from "./EmptyReservations";
 import type { HostReservation } from "./component/ReservationCard";
@@ -20,6 +25,7 @@ import { ReservationDetailsDrawer } from "./component/ReservationDrawer";
 type ReservationFilter = "today" | "upcoming";
 
 export default function HostReservations() {
+  const queryClient = useQueryClient();
   const [filter, setFilter] = useState<ReservationFilter>("today");
 
   const [selectedReservation, setSelectedReservation] =
@@ -28,6 +34,38 @@ export default function HostReservations() {
   const reservationsQuery = useQuery({
     queryKey: ["host-reservations"],
     queryFn: getHostReservations,
+  });
+
+  const reservationDecision = useMutation({
+    mutationFn: ({
+      id,
+      decision,
+    }: {
+      id: number;
+      decision: "accept" | "reject";
+    }) =>
+      decision === "accept" ? acceptReservation(id) : rejectReservation(id),
+    onSuccess: () => {
+      setSelectedReservation(null);
+      queryClient.invalidateQueries({ queryKey: ["host-reservations"] });
+      queryClient.invalidateQueries({ queryKey: ["conversations"] });
+    },
+  });
+
+  const messageMutation = useMutation({
+    mutationFn: ({
+      reservationId,
+      content,
+    }: {
+      reservationId: number;
+      content: string;
+    }) => sendMessage({ reservationId, content }),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ["messages", variables.reservationId],
+      });
+      queryClient.invalidateQueries({ queryKey: ["conversations"] });
+    },
   });
 
   const reservations = useMemo(
@@ -48,11 +86,17 @@ export default function HostReservations() {
   );
 
   function handleAccept(reservation: HostReservation) {
-    console.log("accept", reservation.id);
+    reservationDecision.mutate({
+      id: Number(reservation.id),
+      decision: "accept",
+    });
   }
 
-  function handleCancel(reservation: HostReservation) {
-    console.log("cancel", reservation.id);
+  function handleReject(reservation: HostReservation) {
+    reservationDecision.mutate({
+      id: Number(reservation.id),
+      decision: "reject",
+    });
   }
 
   if (reservationsQuery.isLoading) {
@@ -139,11 +183,18 @@ export default function HostReservations() {
       </Box>
 
       <ReservationDetailsDrawer
+        key={selectedReservation?.id}
         open={Boolean(selectedReservation)}
         reservation={selectedReservation}
-        onClose={() => setSelectedReservation(null)}
+        onClose={() => {
+          setSelectedReservation(null);
+          reservationDecision.reset();
+          messageMutation.reset();
+        }}
         onAccept={handleAccept}
-        onCancel={handleCancel}
+        onReject={handleReject}
+        decisionPending={reservationDecision.isPending}
+        decisionError={reservationDecision.error?.message}
       />
     </>
   );

@@ -37,8 +37,11 @@ export default function HostMessages() {
     (conversation) => ({
       id: String(conversation.reservationId),
       title: conversation.otherUsername,
-      preview: conversation.lastMessage,
-      dates: new Date(conversation.lastMessageAt).toLocaleDateString(),
+      propertyName: conversation.listingTitle,
+      preview: conversation.lastMessage ?? "",
+      dates: conversation.lastMessageAt
+        ? new Date(conversation.lastMessageAt).toLocaleDateString()
+        : "No messages yet",
       avatar: "/images/apartment-stock.png",
       reservationStatus: conversation.reservationStatus,
     }),
@@ -59,6 +62,7 @@ export default function HostMessages() {
     onSuccess: () => {
       setMessage("");
       queryClient.invalidateQueries({ queryKey: ["messages", reservationId] });
+      queryClient.invalidateQueries({ queryKey: ["conversations"] });
     },
   });
 

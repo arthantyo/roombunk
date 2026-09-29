@@ -1,5 +1,5 @@
-// ReservationDetailsDrawer.tsx
 import {
+  Alert,
   Box,
   Button,
   Divider,
@@ -16,7 +16,9 @@ type Props = {
   reservation: HostReservation | null;
   onClose: () => void;
   onAccept: (reservation: HostReservation) => void;
-  onCancel: (reservation: HostReservation) => void;
+  onReject: (reservation: HostReservation) => void;
+  decisionPending: boolean;
+  decisionError?: string;
 };
 
 function DetailRow({
@@ -47,7 +49,9 @@ export function ReservationDetailsDrawer({
   reservation,
   onClose,
   onAccept,
-  onCancel,
+  onReject,
+  decisionPending,
+  decisionError,
 }: Props) {
   if (!reservation) return null;
 
@@ -187,22 +191,28 @@ export function ReservationDetailsDrawer({
           </Stack>
         </Box>
 
-        <Stack
-          direction="row"
-          spacing={1.5}
-          sx={{
-            p: 3,
-            borderTop: "1px solid",
-            borderColor: "divider",
-          }}
-        >
-          {reservation.status === "pending" && (
-            <>
+        {reservation.status === "pending" && (
+          <Stack
+            spacing={1.5}
+            sx={{
+              p: 3,
+              borderTop: "1px solid",
+              borderColor: "divider",
+            }}
+          >
+            {decisionError && (
+              <Alert severity="error" sx={{ width: "100%" }}>
+                {decisionError}
+              </Alert>
+            )}
+
+            <Stack direction="row" spacing={1.5}>
               <Button
                 fullWidth
                 variant="outlined"
                 color="error"
-                onClick={() => onCancel(reservation)}
+                onClick={() => onReject(reservation)}
+                disabled={decisionPending}
                 sx={{
                   textTransform: "none",
                   fontWeight: 600,
@@ -210,13 +220,14 @@ export function ReservationDetailsDrawer({
                   py: 1.2,
                 }}
               >
-                Decline
+                {decisionPending ? "Updating..." : "Reject"}
               </Button>
 
               <Button
                 fullWidth
                 variant="contained"
                 onClick={() => onAccept(reservation)}
+                disabled={decisionPending}
                 sx={{
                   bgcolor: "#0f6f5c",
                   textTransform: "none",
@@ -228,29 +239,11 @@ export function ReservationDetailsDrawer({
                   },
                 }}
               >
-                Accept reservation
+                {decisionPending ? "Updating..." : "Accept reservation"}
               </Button>
-            </>
-          )}
-
-          {(reservation.status === "accepted" ||
-            reservation.status === "hosting") && (
-            <Button
-              fullWidth
-              variant="outlined"
-              color="error"
-              onClick={() => onCancel(reservation)}
-              sx={{
-                textTransform: "none",
-                fontWeight: 600,
-                borderRadius: 2,
-                py: 1.2,
-              }}
-            >
-              Cancel reservation
-            </Button>
-          )}
-        </Stack>
+            </Stack>
+          </Stack>
+        )}
       </Box>
     </Drawer>
   );
