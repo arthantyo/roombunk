@@ -6,6 +6,7 @@ import java.util.Set;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import lombok.RequiredArgsConstructor;
 import staycay.models.Listing;
@@ -23,6 +24,7 @@ public class DataSeeder {
 
         private final ListingRepository listingRepository;
         private final UserRepository userRepository;
+        private final PasswordEncoder passwordEncoder;
 
         @Bean
         CommandLineRunner seedMockData() {
@@ -109,9 +111,11 @@ public class DataSeeder {
 
         private User createHost() {
                 User user = new User();
+                String hashedPassword = passwordEncoder.encode("password123");
+
                 user.setUsername("dutchhost");
                 user.setEmail("host@staycay.nl");
-                user.setPassword("password123");
+                user.setPassword(hashedPassword);
                 return userRepository.save(user);
         }
 
