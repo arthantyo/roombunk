@@ -246,7 +246,9 @@ export default function WishlistModal({
               onChange={(e) => setNewWishlistName(e.target.value)}
               fullWidth
               size="small"
-              sx={{ mt: hasWishlists ? 0.5 : 0 }}
+              sx={{
+                mt: 1,
+              }}
             />
           )}
         </Box>

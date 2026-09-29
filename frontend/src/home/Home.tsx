@@ -4,11 +4,8 @@ import { useSearchParams } from "react-router-dom";
 import { Grow, Zoom } from "@mui/material";
 import { Box, Pagination, Stack, Typography } from "@mui/material";
 import { getListings } from "../api/listings";
-import type { ListingDto } from "../api/types";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { ListingCard } from "./ListingCard";
-
-const PAGE_SIZE = 8;
 
 function SectionHeader({ title }: { title: string }) {
   return (
@@ -35,27 +32,36 @@ function SectionHeader({ title }: { title: string }) {
 }
 
 export default function Home() {
-  const [page, setPage] = useState(0);
-  const [searchParams] = useSearchParams();
-  const search = searchParams.get("destination") ?? "";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedPage = Number(searchParams.get("page") ?? "1");
+  const page =
+    Number.isInteger(requestedPage) && requestedPage > 0
+      ? requestedPage - 1
+      : 0;
+  const listingSearchParams = useMemo(
+    () => ({
+      destination: searchParams.get("destination") || undefined,
+      checkIn: searchParams.get("checkIn") || undefined,
+      checkOut: searchParams.get("checkOut") || undefined,
+      guests: searchParams.has("guests")
+        ? Number(searchParams.get("guests"))
+        : undefined,
+      rooms: searchParams.has("rooms")
+        ? Number(searchParams.get("rooms"))
+        : undefined,
+      pets: searchParams.has("pets")
+        ? searchParams.get("pets") === "true"
+        : undefined,
+    }),
+    [searchParams],
+  );
 
   const { data, isLoading } = useQuery({
-    queryKey: ["listings"],
-    queryFn: getListings,
+    queryKey: ["listings", listingSearchParams, page],
+    queryFn: () => getListings({ ...listingSearchParams, page }),
   });
 
-  const filteredListings = useMemo(() => {
-    const listings = data ?? [];
-    if (!search.trim())
-      return listings.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-    const term = search.toLowerCase();
-    return listings.filter(
-      (listing: ListingDto) =>
-        listing.title.toLowerCase().includes(term) ||
-        listing.city.toLowerCase().includes(term) ||
-        listing.country.toLowerCase().includes(term),
-    );
-  }, [data, page, search]);
+  const listings = data?.content ?? [];
 
   return (
     <Box
@@ -79,12 +85,12 @@ export default function Home() {
           }}
         >
           {isLoading &&
-            Array.from({ length: 6 }).map((_, index) => (
+            Array.from({ length: 12 }).map((_, index) => (
               <ListingCardSkeleton key={index} />
             ))}
 
           {!isLoading &&
-            filteredListings.map((listing: ListingDto, index: number) => (
+            listings.map((listing, index) => (
               <Grow in={!isLoading} timeout={300 + index * 70} key={listing.id}>
                 <Box>
                   <ListingCard listing={listing} />
@@ -102,7 +108,7 @@ export default function Home() {
         </Alert>
       )} */}
 
-      {!isLoading && filteredListings.length === 0 && (
+      {!isLoading && listings.length === 0 && (
         <Box sx={{ textAlign: "center" }}>
           <Zoom in>
             <Box
@@ -144,12 +150,17 @@ export default function Home() {
         </Box>
       )}
 
-      {data && Math.ceil(data.length / PAGE_SIZE) > 1 && (
+      {data && data.totalPages > 1 && (
         <Stack sx={{ mt: 4, alignItems: "center" }}>
           <Pagination
-            count={Math.ceil(data.length / PAGE_SIZE)}
+            count={data.totalPages}
             page={page + 1}
-            onChange={(_, value) => setPage(value - 1)}
+            onChange={(_, value) => {
+              const nextParams = new URLSearchParams(searchParams);
+              if (value === 1) nextParams.delete("page");
+              else nextParams.set("page", String(value));
+              setSearchParams(nextParams);
+            }}
             color="primary"
           />
         </Stack>

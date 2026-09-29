@@ -39,7 +39,7 @@ export default function Header() {
           disableGutters
           sx={{
             width: "100%",
-            px: { xs: 3, md: 6 },
+            px: { xs: 4, md: 7 },
             minHeight: 84,
             position: "relative",
           }}

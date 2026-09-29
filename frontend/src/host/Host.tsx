@@ -22,7 +22,7 @@ export default function Host() {
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["listings"],
-    queryFn: getListings,
+    queryFn: () => getListings(),
   });
 
   const [selectedListing, setSelectedListing] = useState<HostListing | null>(
@@ -42,7 +42,7 @@ export default function Host() {
   });
 
   const listings: HostListing[] =
-    data?.map((listing) => ({
+    data?.content.map((listing) => ({
       id: listing.id,
       title: listing.title,
       location: `${listing.city}, ${listing.country}`,

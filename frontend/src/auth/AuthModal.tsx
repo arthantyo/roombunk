@@ -94,13 +94,19 @@ export default function AuthModal({
       onClose={handleClose}
       maxWidth="md"
       fullWidth
+      fullScreen={false}
       slotProps={{
         paper: {
           sx: {
-            borderRadius: 2,
+            borderRadius: { xs: 0, sm: 2 },
             overflow: "hidden",
             maxWidth: 820,
-            m: 2,
+
+            // Mobile: don't let modal exceed screen
+            width: { xs: "100%", sm: "calc(100% - 32px)" },
+            maxHeight: { xs: "100dvh", sm: "calc(100dvh - 32px)" },
+            m: { xs: 0, sm: 2 },
+
             position: "relative",
             boxShadow: "0 24px 48px rgba(0,0,0,0.18)",
           },
@@ -133,13 +139,35 @@ export default function AuthModal({
         }}
       >
         {/* Left side: Square Image container */}
+        {/* Cover image */}
         <Box
           sx={{
-            width: { xs: "100%", md: "45%" },
-            aspectRatio: { xs: "16/9", sm: "4/3", md: "1/1" },
+            // Phone: show short banner
+            // Tablet / medium: hide it
+            // Large desktop: show left-side cover
+            display: {
+              xs: "flex",
+              lg: "flex",
+            },
+
+            "@media (min-width: 891px)": {
+              width: "45%",
+              height: "auto",
+            },
+
+            width: {
+              xs: "100%",
+              lg: "45%",
+            },
+
+            // Don't use a square image on mobile
+            height: {
+              xs: 150,
+              lg: "auto",
+            },
+
             position: "relative",
             bgcolor: "#0f6f5c",
-            display: "flex",
             alignItems: "center",
             justifyContent: "center",
             overflow: "hidden",
@@ -148,29 +176,17 @@ export default function AuthModal({
         >
           <Box
             component="img"
-            src={"/images/auth-cover.png"}
+            src="/images/auth-cover.png"
             alt="Auth background"
-            sx={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              display: "block",
-            }}
-          />
-          {/* Overlay gradient for aesthetics */}
-          <Box
             sx={{
               position: "absolute",
               inset: 0,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "flex-end",
-              p: 3,
-              color: "#ffffff",
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
             }}
-          ></Box>
+          />
         </Box>
-
         {/* Right side: Inputs & Form */}
         <Box
           sx={{
