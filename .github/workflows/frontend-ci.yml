@@ -1,4 +1,4 @@
-name: frontend-continuous-integration
+name: frontend-ci-cd
 on:
   push:
     branches: [main]
