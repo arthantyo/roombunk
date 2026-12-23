@@ -3,38 +3,25 @@ import { useParams } from "react-router-dom";
 import { Avatar, Box, Button, Divider, Typography } from "@mui/material";
 import { getListingById } from "../api/listings";
 import { getReviewsByListingId } from "../api/reviews";
-import BookingSidebar from "./BookingSidebar";
-import { BookmarkBorder, GridView, Star } from "@mui/icons-material";
-import ReviewSummary from "./ReviewSummary";
+import { useBooking } from "./useBooking";
+import ListingGallery from "./components/ListingGallery";
+import BookingSidebar from "./components/BookingSidebar";
+import { BookmarkBorder, Star } from "@mui/icons-material";
+import ReviewSummary from "./components/reviews/ReviewSummary";
 import PageNotFound from "../layout/PageNotFound";
-import WishlistModal from "./WishlistModal";
+import WishlistModal from "./components/WishlistModal";
 import { useAuth } from "../auth/useAuth";
 import { useMemo, useState } from "react";
-import { AmenitySection } from "./amenities/AmenitySection";
-import ListingSkeleton from "./ListingSkeleton";
+import { AmenitySection } from "./components/amenities/AmenitySection";
+import ListingSkeleton from "./components/ListingSkeleton";
 import { formatTime } from "../utils/timeFormatter";
-
-function todayIso() {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function tomorrowIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
 
 export default function Listing() {
   const { id } = useParams();
   const { isAuthenticated, openAuthModal, user } = useAuth();
   const [wishlistOpen, setWishlistOpen] = useState(false);
 
-  const [checkInDate, setCheckInDate] = useState(todayIso());
-  const [checkOutDate, setCheckOutDate] = useState(tomorrowIso());
-  const [adults, setAdults] = useState(1);
-  const [childrenCount, setChildrenCount] = useState(0);
-  const [infants, setInfants] = useState(0);
-  const [pets, setPets] = useState(false);
+  const booking = useBooking();
 
   const { data: listing, isLoading: hotelLoading } = useQuery({
     queryKey: ["listing", id],
@@ -47,13 +34,6 @@ export default function Listing() {
     enabled: !!id,
   });
 
-  const nights = useMemo(() => {
-    const start = new Date(checkInDate);
-    const end = new Date(checkOutDate);
-    const diff = (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
-    return diff > 0 ? diff : 0;
-  }, [checkInDate, checkOutDate]);
-
   const averageRating = useMemo(() => {
     if (reviews.length === 0) return 0;
     return (
@@ -61,30 +41,6 @@ export default function Listing() {
       reviews.length
     ).toFixed(2);
   }, [reviews]);
-
-  const handleCheckInChange = (value: string) => {
-    setCheckInDate(value);
-
-    const selected = new Date(`${value}T00:00:00`);
-    const currentCheckout = new Date(`${checkOutDate}T00:00:00`);
-
-    if (currentCheckout <= selected) {
-      const nextDay = new Date(selected);
-      nextDay.setDate(nextDay.getDate() + 1);
-      setCheckOutDate(nextDay.toISOString().slice(0, 10));
-    }
-  };
-
-  const galleryImages = useMemo(
-    () => [
-      "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-    ],
-    [],
-  );
 
   if (hotelLoading) {
     return <ListingSkeleton />;
@@ -158,88 +114,7 @@ export default function Listing() {
         onClose={() => setWishlistOpen(false)}
       />
 
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "1.55fr 1fr" },
-          gridTemplateRows: {
-            xs: "clamp(240px, 78vw, 520px)",
-            md: "clamp(420px, 42vw, 560px)",
-          },
-          gap: 1.2,
-          mb: 3,
-        }}
-      >
-        <Box
-          sx={{
-            position: "relative",
-            minWidth: 0,
-            minHeight: 0,
-          }}
-        >
-          <Box
-            component="img"
-            src={galleryImages[0]}
-            alt={listing.title}
-            sx={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              borderRadius: { xs: "1.5rem", md: "3em 0 0 3rem" },
-              display: "block",
-              boxShadow: "0 28px 50px rgba(0, 0, 0, 0.08)",
-            }}
-          />
-          <Button
-            variant="contained"
-            startIcon={<GridView fontSize="small" />}
-            sx={{
-              display: { xs: "inline-flex", md: "none" },
-              position: "absolute",
-              right: 12,
-              bottom: 12,
-              borderRadius: 1.5,
-              px: 1.5,
-              py: 0.8,
-              backgroundColor: "rgba(255, 255, 255, 0.94)",
-              color: "#222222",
-              boxShadow: "0 4px 14px rgba(0, 0, 0, 0.18)",
-              textTransform: "none",
-              fontWeight: 400,
-              "&:hover": { backgroundColor: "#ffffff" },
-            }}
-          >
-            Show photos
-          </Button>
-        </Box>
-
-        <Box
-          sx={{
-            display: { xs: "none", md: "grid" },
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: 1.2,
-            height: "100%",
-          }}
-        >
-          {galleryImages.slice(1, 5).map((image, index) => (
-            <Box
-              key={`${image}-${index}`}
-              component="img"
-              src={image}
-              alt={`${listing.title} photo ${index + 1}`}
-              sx={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                borderRadius:
-                  index === 1 ? "0 3rem 0 0" : index === 3 ? "0 0 3rem 0" : "0",
-                display: "block",
-                boxShadow: "0 22px 40px rgba(0, 0, 0, 0.06)",
-              }}
-            />
-          ))}
-        </Box>
-      </Box>
+      <ListingGallery title={listing.title} />
       <Box
         sx={{
           display: "grid",
@@ -396,21 +271,8 @@ export default function Listing() {
         >
           <BookingSidebar
             listing={listing}
-            checkInDate={checkInDate}
-            checkOutDate={checkOutDate}
-            adults={adults}
-            childrenCount={childrenCount}
-            infants={infants}
-            pets={pets}
-            minCheckInDate={todayIso()}
-            nights={nights}
+            {...booking}
             isOwner={user?.userId === listing.host?.id}
-            onCheckInChange={handleCheckInChange}
-            onCheckOutChange={setCheckOutDate}
-            onAdultsChange={setAdults}
-            onChildrenChange={setChildrenCount}
-            onInfantsChange={setInfants}
-            onPetsChange={setPets}
           />
         </Box>
       </Box>

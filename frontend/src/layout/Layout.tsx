@@ -1,4 +1,5 @@
-import { Box, Container } from "@mui/material";
+import { Suspense } from "react";
+import { Box, CircularProgress, Container } from "@mui/material";
 import { Outlet, useLocation } from "react-router-dom";
 
 import HomeSearch from "./search/HomeSearch";
@@ -35,13 +36,17 @@ export default function Layout() {
           pb: isMessagesPage ? 0 : isHostMode ? 10 : 6,
         }}
       >
-        {isMessagesPage ? (
-          <Outlet />
-        ) : (
-          <Container maxWidth="xl" disableGutters sx={{ mx: "auto" }}>
+        <Suspense
+          fallback={<CircularProgress sx={{ display: "block", mx: "auto", mt: 8 }} />}
+        >
+          {isMessagesPage ? (
             <Outlet />
-          </Container>
-        )}
+          ) : (
+            <Container maxWidth="xl" disableGutters sx={{ mx: "auto" }}>
+              <Outlet />
+            </Container>
+          )}
+        </Suspense>
       </Box>
 
       {isHostMode ? <HostMobileNavigation /> : <GuestMobileNavigation />}

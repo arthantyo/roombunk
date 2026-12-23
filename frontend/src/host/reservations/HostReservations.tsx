@@ -10,17 +10,17 @@ import {
 } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { sendMessage } from "../../api/messages";
+import { sendMessage } from "@/api/messages";
 import {
   acceptReservation,
   getHostReservations,
   rejectReservation,
-} from "../../api/reservations";
-import type { ReservationDto } from "../../api/types";
-import { EmptyReservations } from "./EmptyReservations";
-import type { HostReservation } from "./component/ReservationCard";
-import { ReservationCard } from "./component/ReservationCard";
-import { ReservationDetailsDrawer } from "./component/ReservationDrawer";
+} from "@/api/reservations";
+import type { ReservationDto } from "@/api/types";
+import { EmptyReservations } from "./components/EmptyReservations";
+import type { HostReservation } from "./components/ReservationCard";
+import { ReservationCard } from "./components/ReservationCard";
+import { ReservationDetailsDrawer } from "./components/ReservationDrawer";
 
 type ReservationFilter = "today" | "upcoming";
 
@@ -206,7 +206,7 @@ function toHostReservation(reservation: ReservationDto): HostReservation {
     Math.round(
       (new Date(`${reservation.checkOutDate}T00:00:00`).getTime() -
         new Date(`${reservation.checkInDate}T00:00:00`).getTime()) /
-        (1000 * 60 * 60 * 24),
+      (1000 * 60 * 60 * 24),
     ),
   );
   const totalPaid = (reservation.listing?.basePrice ?? 0) * nights;

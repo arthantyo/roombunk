@@ -1,4 +1,4 @@
-import type { AmenityType } from "../../utils/amenityMap";
+import type { AmenityType } from "@/utils/amenityMap";
 
 export type PropertyType = "apartment" | "house" | "hotel";
 

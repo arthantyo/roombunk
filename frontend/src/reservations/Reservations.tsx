@@ -13,8 +13,8 @@ import {
 import { Error } from "../common/Error";
 import { getMyReservations } from "../api/reservations";
 import { formatDateRange } from "../utils/dateFormatter";
-import { NoTrips } from "./NoTrips";
-import { TripDetailsDrawer } from "./TripDetailsDrawer";
+import { NoTrips } from "./components/NoTrips";
+import { TripDetailsDrawer } from "./components/TripDetailsDrawer";
 
 export default function Reservations() {
   const { data, isLoading, isError } = useQuery({

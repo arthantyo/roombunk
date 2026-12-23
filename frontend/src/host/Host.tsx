@@ -12,7 +12,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link as RouterLink } from "react-router-dom";
 
 import { deleteListing, getListings } from "../api/listings";
-import { EmptyListings } from "./components/EmptyCard";
+import { EmptyListings } from "./components/EmptyListings";
 import { ListingCard } from "./components/ListingCard";
 import type { HostListing } from "./types";
 import { ListingActions } from "./components/ListingActions";

@@ -1,25 +1,31 @@
+import { lazy } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { Route, Routes } from "react-router-dom";
 import theme from "./theme";
-import { AuthProvider } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthProvider";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
 import Layout from "./layout/Layout";
-import Home from "./home/Home.tsx";
-import Listing from "./listing/Listing.tsx";
-import Reservations from "./reservations/Reservations.tsx";
+import Home from "./home/Home";
 import PageNotFound from "./layout/PageNotFound";
-import Wishlist from "./wishlist/Wishlist.tsx";
-import WishlistGroup from "./wishlist/WishlistGroup.tsx";
-import Precheckout from "./precheckout/Precheckout.tsx";
-import Hosting from "./host/listings/HostListings.tsx";
-import HostListingDetail from "./host/listings/id/HostListingDetail.tsx";
-import Host from "./host/Host.tsx";
-import HotelReservations from "./host/reservations/HostReservations.tsx";
-import HostMessages from "./host/messages/HostMessages.tsx";
-import GuestMessages from "./messages/GuestMessage.tsx";
+
+const Listing = lazy(() => import("./listing/Listing"));
+const Reservations = lazy(() => import("./reservations/Reservations"));
+const Wishlist = lazy(() => import("./wishlist/Wishlist"));
+const WishlistGroup = lazy(() => import("./wishlist/WishlistGroup"));
+const Precheckout = lazy(() => import("./checkout/Precheckout"));
+const CreateListing = lazy(() => import("./host/listings/HostListings"));
+const HostListingDetail = lazy(
+  () => import("./host/listings/editor/HostListingDetail"),
+);
+const Host = lazy(() => import("./host/Host"));
+const HostReservations = lazy(
+  () => import("./host/reservations/HostReservations"),
+);
+const HostMessages = lazy(() => import("./host/messages/HostMessages"));
+const GuestMessages = lazy(() => import("./messages/GuestMessages"));
 
 const queryClient = new QueryClient();
 
@@ -42,8 +48,8 @@ function App() {
                 <Route path="/book/:id" element={<Precheckout />} />
                 <Route path="/messages" element={<GuestMessages />} />
 
-                <Route path="/host" element={<HotelReservations />} />
-                <Route path="/host/create" element={<Hosting />} />
+                <Route path="/host" element={<HostReservations />} />
+                <Route path="/host/create" element={<CreateListing />} />
                 <Route path="/host/listings" element={<Host />} />
                 <Route
                   path="/host/listing/:id"

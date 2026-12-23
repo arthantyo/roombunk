@@ -3,9 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Alert, Box, CircularProgress } from "@mui/material";
 
 import { hostingSteps } from "./constants";
-import { createListing } from "../../api/listings";
+import { createListing } from "@/api/listings";
 
-import type { AmenityType } from "../../utils/amenityMap";
+import type { AmenityType } from "@/utils/amenityMap";
 
 import PropertyTypeStep from "./components/PropertyTypeStep";
 import PlaceAccessStep from "./components/PlaceAccessStep";

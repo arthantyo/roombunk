@@ -1,11 +1,11 @@
-import { ListingCardSkeleton } from "./ListingCardSkeleton";
+import { ListingCardSkeleton } from "./components/ListingCardSkeleton";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { Grow, Zoom } from "@mui/material";
 import { Box, Pagination, Stack, Typography } from "@mui/material";
 import { getListings } from "../api/listings";
 import { useMemo } from "react";
-import { ListingCard } from "./ListingCard";
+import { ListingCard } from "./components/ListingCard";
 
 function SectionHeader({ title }: { title: string }) {
   return (

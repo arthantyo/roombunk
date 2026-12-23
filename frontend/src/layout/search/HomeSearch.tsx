@@ -9,11 +9,12 @@ import {
   Typography,
 } from "@mui/material";
 import dayjs from "dayjs";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import DatePickerPopover from "./DatePickerPopover";
 import DestinationPopover from "./DestinationPopover";
 import GuestPickerPopover from "./GuestPickerPopover";
+
+const DatePickerPopover = lazy(() => import("./DatePickerPopover"));
 
 export default function HomeSearch() {
   const navigate = useNavigate();
@@ -175,15 +176,18 @@ export default function HomeSearch() {
         onDestinationChange={setDestination}
         onClose={() => setDestinationAnchor(null)}
       />
-      <DatePickerPopover
-        key={datePickerAnchor ? "open" : "closed"}
-        anchorEl={datePickerAnchor}
-        checkIn={checkIn}
-        checkOut={checkOut}
-        onCheckInChange={setCheckIn}
-        onCheckOutChange={setCheckOut}
-        onClose={() => setDatePickerAnchor(null)}
-      />
+      {datePickerAnchor && (
+        <Suspense fallback={null}>
+          <DatePickerPopover
+            anchorEl={datePickerAnchor}
+            checkIn={checkIn}
+            checkOut={checkOut}
+            onCheckInChange={setCheckIn}
+            onCheckOutChange={setCheckOut}
+            onClose={() => setDatePickerAnchor(null)}
+          />
+        </Suspense>
+      )}
       <GuestPickerPopover
         anchorEl={guestPickerAnchor}
         guests={guests}
